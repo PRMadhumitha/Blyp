@@ -1,0 +1,181 @@
+.wkit-wb-Widget_u38au323 .wkit-card-hvr-main-interact {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: 1rem;
+    width: 100%;
+    text-align: left;
+    color: #ffffff;
+    transition: transform 0.5s ease-in-out;
+}
+
+/* Background effect before hover */
+
+.wkit-card-hvr-main-interact:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 110%;
+    background-size: cover;
+    background-position: 0 0;
+    transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+    pointer-events: none;
+}
+
+/* Gradient overlay effect */
+
+.wkit-card-hvr-main-interact:after {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Inner Content Box (Always Visible, Moves Up on Hover) */
+
+.wkit-card-hvr-inn-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 1.5rem;
+    z-index: 1;
+    background: transparent;
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+}
+
+/* Background handled separately for smooth movement */
+
+.wkit-card-hvr-inn-content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url(/wp-content/uploads/2025/02/Frame-1707479205.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    /* Initially hidden */
+    transform: translateY(0);
+    /* Start at normal position */
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+    z-index: -1;
+    /* Ensure it stays behind the content */
+    border-radius: 20px;
+}
+
+/* Hover Effect: Move Text Up & Background Moves Down */
+
+.wkit-card-hvr-main-interact:hover .wkit-card-hvr-inn-content {
+    transform: translateY(-20px);
+    /* Moves text up */
+    opacity: 1;
+}
+
+.wkit-wb-Widget_u38au323 .wkit-card-hvr-main-interact:hover .wkit-card-hvr-inn-content::before {
+    opacity: 1;
+    /* Fade in background */
+    transform: translateY(10px);
+    /* Move background down slightly */
+}
+
+/* When cursor leaves: Background moves further down and fades */
+
+.wkit-card-hvr-main-interact:not(:hover) .wkit-card-hvr-inn-content::before {
+    opacity: 0;
+    /* Fades out */
+    transform: translateY(20px);
+    /* Moves down further */
+}
+
+/* Initially Show Icon */
+
+.wkit-card-hvr-icon {
+    display: block;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Hide Icon on Hover */
+
+.wkit-card-hvr-main-interact:hover .wkit-card-hvr-icon {
+    opacity: 0;
+}
+
+.wkit-wb-Widget_u38au323 .wkit-card-hvr-title {
+    position: relative;
+    display: flex;
+    width: 100%;
+    color: #ffffff;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.wkit-wb-Widget_u38au323 .wkit-card-hvr-desc {
+    color: #ffffff;
+    width: 100%;
+    display: flex;
+    font-size: 1.125rem;
+    font-style: italic;
+    line-height: 1.35;
+    margin-top: 15px;
+}
+
+.wkit-wb-Widget_u38au323 .wkit-card-hvr-main-btn {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.wkit-wb-Widget_u38au323 .wkit-card-hvr-btn {
+    cursor: pointer;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.025rem;
+    color: #ffffff;
+    background-color: #000000;
+    border: none;
+    overflow: hidden;
+    transition: background 0.3s ease-in-out;
+}
+
+.wkit-wb-Widget_u38au323 .wkit-card-hvr-btn:hover {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+.wkit-wb-Widget_u38au323 .wkit-card-hvr-btn:focus {
+    outline: 1px solid #ffffff;
+    outline-offset: 1px;
+}
+
+.wkit-wb-Widget_u38au323 .wkit-card-hvr-main-interact [data-ttl=""] {
+    display: none;
+}
+
+.wkit-wb-Widget_u38au323 .wkit-card-hvr-main-interact [data-desc=""] {
+    display: none;
+}
+
+.wkit-wb-Widget_u38au323 .wkit-card-hvr-main-interact [data-btn=""] {
+    display: none;
+}
